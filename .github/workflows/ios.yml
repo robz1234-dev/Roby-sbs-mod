@@ -7,14 +7,30 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-26-intel
     timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Install XcodeGen
-        run: brew install xcodegen
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.48.0/xcodegen.zip
+          echo "620c9f0dc10849f94728ab5df52d225ebab8187439dd6fee1925e59e80dff892  /tmp/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q /tmp/xcodegen.zip -d /tmp/xcodegen
+          install_script="$(find /tmp/xcodegen -name install.sh | head -n 1)"
+          if [ -n "$install_script" ]; then
+            cd "$(dirname "$install_script")"
+            PREFIX="$HOME/.local" bash ./install.sh
+          else
+            binary="$(find /tmp/xcodegen -type f -name xcodegen | head -n 1)"
+            mkdir -p "$HOME/.local/bin"
+            cp "$binary" "$HOME/.local/bin/xcodegen"
+            chmod +x "$HOME/.local/bin/xcodegen"
+          fi
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/xcodegen" --version
 
       - name: Generate Xcode project
         run: xcodegen generate
