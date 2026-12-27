@@ -1,0 +1,44 @@
+name: RobySurfMod
+
+options:
+  bundleIdPrefix: com.roby
+
+targets:
+  RobySurfMod:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+
+    sources:
+      - RobySurfModApp.swift
+      - GameView.swift
+      - GameEngine.swift
+      - Mods.swift
+      - Drawing.swift
+
+    preBuildScripts:
+      - name: Générer l'icône Roby Surf Mod
+        script: |
+          python3 "${SRCROOT}/GenerateIcon.py" "${SRCROOT}/AppIcon1024.png"
+
+    postBuildScripts:
+      - name: Copier l'icône Roby Surf Mod dans l'app
+        script: |
+          cp "${SRCROOT}/AppIcon1024.png" "${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/AppIcon1024.png"
+          ls -lh "${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/AppIcon1024.png"
+
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.roby.robysurfmod
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_FILE: Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+
+schemes:
+  RobySurfMod:
+    build:
+      targets:
+        RobySurfMod: all
