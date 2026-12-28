@@ -145,7 +145,7 @@ func dessinerScene(ctx: GraphicsContext, taille: CGSize, moteur: GameEngine, mod
             let haut = projection(voie: voie + decalage * 0.4, z: 108, taille: taille, camera: mods.camera).point
             let bas = projection(voie: voie + decalage, z: 0, taille: taille, camera: mods.camera).point
             ligne(ctx, de: haut, a: CGPoint(x: bas.x, y: h),
-                  couleur: mods.neon ? .magenta : Color(red: 0.92, green: 0.94, blue: 1.0),
+                  couleur: mods.neon ? Color(red: 1.0, green: 0.0, blue: 1.0) : Color(red: 0.92, green: 0.94, blue: 1.0),
                   epaisseur: mods.neon ? 3.5 : 3)
         }
     }
@@ -222,7 +222,7 @@ private func dessinerObstacle(ctx: GraphicsContext, taille: CGSize,
         if mods.trainsDores {
             corps = Color(red: 0.98, green: 0.72, blue: 0.12)
         } else if mods.neon {
-            corps = [Color.cyan, Color.magenta, Color.green][obstacle.teinte % 3]
+            corps = [Color.cyan, Color(red: 1.0, green: 0.0, blue: 1.0), Color.green][obstacle.teinte % 3]
         } else {
             corps = [Color(red: 0.05, green: 0.62, blue: 0.66),
                      Color(red: 0.45, green: 0.30, blue: 0.85),
@@ -365,7 +365,7 @@ private func dessinerJoueur(ctx: GraphicsContext, taille: CGSize,
 
     // Skate sous les pieds
     rect(c, CGRect(x: -42 * s, y: -6 * s, width: 84 * s, height: 9 * s),
-         mods.neon ? .magenta : Color(red: 0.10, green: 0.70, blue: 0.75), rayon: 5 * s)
+         mods.neon ? Color(red: 1.0, green: 0.0, blue: 1.0) : Color(red: 0.10, green: 0.70, blue: 0.75), rayon: 5 * s)
 
     // Torse hoodie
     rect(c, CGRect(x: -27 * s, y: -122 * s, width: 54 * s, height: 68 * s),
